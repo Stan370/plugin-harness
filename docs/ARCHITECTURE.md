@@ -9,20 +9,20 @@
                 └──────────────┬────────────────────────────┘
                                ▼
 ┌──────────────────────── Host（宿主进程）──────────────────────────┐
-│ Registry   安装/更新/启用/配置/授权 —— 只读写 state.json           │
-│ Host       reconcile(): 让运行中的进程与 state.json 保持一致      │
-│            broker: 网络代理（按 host 白名单）/ 密钥下发 / 审计日志 │
+│ Registry   安装/更新/启用/配置/授权 —— 只读写 state.json            │
+│ Host       reconcile(): 让运行中的进程与 state.json 保持一致       │
+│            broker: 网络代理（按 host 白名单）/ 密钥下发 / 审计日志   │
 │            invokeTool(): 参数校验 → beforeCall hooks → 调用 →     │
 │                          afterCall hooks → 截断 → 审计            │
 │ Agent      provider.complete() ↔ tools 循环（最多 8 步）           │
-│ LogStore   内存环形缓冲 + 每插件日志文件；SSE 推送                 │
+│ LogStore   内存环形缓冲 + 每插件日志文件；SSE 推送                  │
 └───────┬───────────────────┬───────────────────┬──────────────────┘
         │ IPC JSON-RPC      │                   │
 ┌───────▼──────┐   ┌────────▼─────┐    ┌────────▼─────┐
 │ plugin proc  │   │ plugin proc  │ …  │ plugin proc  │   每个插件一个 Node 进程
 │ --permission │   │ --permission │    │ --permission │   fs 白名单、禁子进程/worker/addon
 │ runtime.js   │   │ runtime.js   │    │ runtime.js   │   socket 禁用、fetch 走宿主
-│ 插件代码     │   │ 插件代码     │    │ 插件代码     │   干净 env、堆上限
+│ 插件代码      │   │ 插件代码       │    │ 插件代码     │   干净 env、堆上限
 └──────────────┘   └──────────────┘    └──────────────┘
 ```
 
